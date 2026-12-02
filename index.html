@@ -64,6 +64,8 @@
     <a href="#method">Benchmark Approach</a>
     <a href="#casp12">Comparison with pre-AlphaFold SoTA on CASP12</a>
     <a href="#leaderboard">Benchmarking 12 frontier agents on CASP16</a>
+    <a href="#harness">A better agent harness lifts the same model</a>
+    <a href="#casp17">The newest targets: CASP17</a>
     <a href="#limitations">Limitations</a>
     <a href="#demo">Demo: how a coding agent folds a protein</a>
     <a href="#about">Citation</a>
@@ -78,6 +80,17 @@
         coding agents on 53 targets of CASP16 (2024): Claude Fable 5.2 ranks first with 56.9 and
         Gemini 4 Neon second with 55.3; AlphaFold 3 scores 85.4. The CASP12 targets date from 2016, so
         knowledge leakage is possible (see <a href="#limitations">Limitations</a>).</p>
+    </div>
+    <div class="update" id="update">
+      <p><strong>Update, 30 November 2026.</strong> Since the first version:</p>
+      <ul>
+        <li><strong>A better agent harness.</strong> In the Antigravity harness in place of the Gemini CLI, Gemini 4 Neon rises from
+          55.3 to 56.5 on CASP16, second behind Claude Fable 5.2 (56.9), and from
+          53.7 to 55.2 on CASP12 (<a href="#harness">Figure 3</a>).</li>
+        <li><strong>CASP17.</strong> On the newest targets, of 2026, Claude Fable 5.2 scores 42.6 in ten hours and
+          Gemini 4 Neon 40.0; I-TASSER scores 28.1, and the median group of CASP17 73.2
+          (<a href="#casp17">Figure 4</a>).</li>
+      </ul>
     </div>
   </div>
 </div>
@@ -362,6 +375,66 @@
   </div>
 </section>
 
+<section id="harness">
+  <div class="wrap">
+    <h2>A better agent harness lifts the same model</h2>
+    <p class="intro">The same model can score differently in a different agent harness. We ran Gemini 4 Neon with the
+      Antigravity CLI in place of the Gemini CLI and changed nothing else.</p>
+    <p><b>Setting.</b> Gemini 4 Neon with the Antigravity CLI. CASP16: open-book, three hours, three runs on the 53 targets
+      (75 evaluation units). CASP12: open-book, three hours, one run on the 41 targets (56 units). The data, the
+      time and the evaluators are those of the runs above.</p>
+    <p class="lead-in"><b>Findings.</b></p>
+    <ul class="points">
+      <li><b>A better harness adds more than a point.</b> On CASP16 Gemini 4 Neon rises from 55.3 to
+        56.5; each of its three runs with Antigravity scores above each of its three runs with the Gemini CLI
+        (<a href="#harness-a">Figure 3a</a>, <a href="#harness-c">c</a>).</li>
+      <li><b>It closes most of the gap to the leader.</b> Claude Fable 5.2 scores 56.9
+        (<a href="#harness-a">Figure 3a</a>).</li>
+      <li><b>The same holds on CASP12.</b> Gemini 4 Neon scores 53.7 with the Gemini CLI and
+        55.2 with Antigravity; Zhang-Server, the best server of 2016, scored 54.9
+        (<a href="#harness-b">Figure 3b</a>, <a href="#harness-c">c</a>).</li>
+    </ul>
+    <figure class="fig3">
+      <div class="newfig" id="harness-a"><div id="fig-casp16"></div></div>
+      <div class="newfig" id="harness-b"><div id="fig-casp12"></div></div>
+      <div class="newfig" id="harness-c"><div id="fig-jump"></div></div>
+      <figcaption class="cap"><b>Figure 3.</b> <b>a</b> CASP16, open-book: mean GDT_TS over 75 evaluation units, ± standard
+        deviation across three runs, with Gemini 4 Neon in the Antigravity harness beside the 12 agents of Figure 2.
+        <b>b</b> CASP12, open-book: mean GDT_TS over 56 units, one run per entry, beside the six best servers of 2016.
+        <b>c</b> The two comparisons on an axis from 53 to 57; the ticks are the single runs.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="casp17">
+  <div class="wrap">
+    <h2>The newest targets: CASP17</h2>
+    <p class="intro">CASP17 took place in 2026. We ran the two leading agents on its targets.</p>
+    <p><b>Setting.</b> 28 single-chain targets of CASP17 (after the bio-safety review, and without peptides under 20 residues
+      and targets whose own structure was already in the Protein Data Bank at their release); open-book, one run of three
+      hours and one of ten hours, each on one CPU core per target, with the Protein Data Bank as of each target's release
+      date. Scores are the mean GDT_TS of the first model on the 15 official evaluation units of the
+      14 targets whose experimental structures the organisers have released so far. The baselines are I-TASSER,
+      which we ran on the same targets, and the organisers' official scores of the 57 groups of CASP17 with a first
+      model on all 15 units.</p>
+    <p class="lead-in"><b>Findings.</b></p>
+    <ul class="points">
+      <li><b>Agents fold the newest targets at about 40 GDT_TS.</b> Claude Fable 5.2 scores 41.6 in three hours and
+        42.6 in ten; Gemini 4 Neon scores 39.3 and 40.0 (<a href="#casp17-a">Figure 4</a>).</li>
+      <li><b>The harness matters here too.</b> With Claude Code as its harness, Gemini 4 Neon scores 41.8 in three
+        hours, against 39.3 with the Gemini CLI (<a href="#casp17-a">Figure 4</a>).</li>
+      <li><b>Between a classical pipeline and the groups of CASP17.</b> I-TASSER scores 28.1; the median group of
+        CASP17 scores 73.2 and the best 77.5 (<a href="#casp17-a">Figure 4</a>).</li>
+    </ul>
+    <figure class="fig3">
+      <div class="newfig" id="casp17-a"><div id="fig-casp17"></div></div>
+      <figcaption class="cap"><b>Figure 4.</b> Mean GDT_TS of the first model on the 15 official evaluation units
+        of CASP17 released so far, open-book. The dashed lines are the median and the best of the 57 groups of CASP17
+        with a model on every unit. † Claude Code reaches Gemini 4 Neon through an interface translation of the benchmark.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section id="limitations">
   <div class="wrap">
     <h2>Limitations</h2>
@@ -431,5 +504,8 @@
 <script src="js/charts.js?v=48e9558b"></script>
 <script src="js/replay.js?v=87c96459"></script>
 <script src="js/app.js?v=7eabe4e6"></script>
+<link rel="stylesheet" href="css/new_sections.css?v=cdee79de">
+<script src="data/new_sections.js?v=262ce610"></script>
+<script src="js/new_sections.js?v=bb604f0d"></script>
 </body>
 </html>

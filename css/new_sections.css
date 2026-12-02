@@ -1,0 +1,6 @@
+/* The two added sections: their figures are drawn whole (heading, key and plot) by js/new_sections.js. */
+.newfig { margin: 0 0 22px; }
+.newfig svg { display: block; width: 100%; height: auto; }
+.newfig:last-of-type { margin-bottom: 0; }
+/* The update box is the page's own .update style; under the summary it sits closer, as in the post it follows. */
+.tldr + .update { margin-top: -14px; }
