@@ -1,0 +1,15 @@
+/* The authors, their affiliations and the logos in the byline. */
+.byline .who { flex: 0 0 100%; margin-bottom: 8px; }
+.byline .who h3 { margin-top: 10px; }
+.byline .who h3:first-child { margin-top: 0; }
+.byline .who p.author { font-size: 14.5px; line-height: 1.7; }
+.byline .who p.affil { font-size: 12.8px; line-height: 1.7; }
+.byline .who sup { font-size: 9px; font-weight: 400; line-height: 0; }
+.byline .who p.author sup { margin-left: 1px; }
+.byline .who p.affil sup { margin-right: 2px; }
+.byline .who p.affil .a { white-space: nowrap; }
+.toplogos { padding: 30px 0 0; }
+.toplogos .wrap { display: flex; flex-wrap: wrap; gap: 14px 20px; justify-content: center; align-items: center; }
+.toplogos img { display: block; }
+.toplogos .lockup { display: inline-flex; align-items: center; gap: 9px; }
+.toplogos + .title { padding-top: 34px; }
